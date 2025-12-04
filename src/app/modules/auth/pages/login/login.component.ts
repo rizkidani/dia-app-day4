@@ -38,6 +38,9 @@ export class LoginComponent {
       "__v": 0
     };
 
+
+  // ---------------- DAY 4 ----------------
+
   model: any = {
     username: 'dani',
     email: '',
@@ -56,14 +59,11 @@ export class LoginComponent {
     this.users.push(user);
   }
 
-
-
   handleChildEvent(msg: string) {
     console.log(msg);
   }
 
-
-
+  // ---------------- DAY 4 ----------------
 
   submitFormV2() {
     console.log(this.form.value);
