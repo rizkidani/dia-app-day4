@@ -11,3 +11,54 @@
 <hr>
 <p>LOGIN</p>
 <button (click)="login()">LOGIN</button>
+
+<br><br>
+<hr>
+<h3>Template driven forms</h3>
+<form #loginForm="ngForm" (ngSubmit)="submitForm(loginForm.value)">
+    <input type="text" name="username" [(ngModel)]="model.username" required="" #usernameVal="ngModel">
+    <p *ngIf="usernameVal.invalid && usernameVal.touched">Username tidak valid</p>
+    
+    <input type="email" name="email" [(ngModel)]="model.email" email required="" #emailVal="ngModel">
+    <p *ngIf="emailVal.invalid && emailVal.touched">Email tidak valid</p>
+
+    <button type="submit" [disabled]="loginForm.invalid">Submit</button>
+
+    <p>{{ model | json }}</p>
+</form>
+
+<br><br>
+<hr>
+<h3>Reactive Form</h3>
+<form [formGroup]="form" (ngSubmit)="submitFormV2()">
+    <input type="text" formControlName="username">
+    <p *ngIf="form.controls.username.invalid && form.controls.username.touched">
+        Username tidak valid
+    </p>
+
+    <input type="email" formControlName="email">
+    <p *ngIf="form.controls.email.invalid && form.controls.email.touched">
+        Email tidak valid
+    </p>
+
+    <button type="submit" [disabled]="form.invalid">Submit</button>
+
+    <p>{{ form.value | json }}</p>
+</form>
+
+<br><br>
+<hr>
+
+<!-- Contoh @Input -->
+<!-- <app-auth-form [title]="'Hello World'"></app-auth-form> -->
+
+<!-- Contoh @Output -->
+<!-- <app-auth-form (onClick)="handleChildEvent($event)"></app-auth-form> -->
+
+<app-auth-form [title]="title" (userCreated)="onUserAdd($event)"></app-auth-form>
+<h3>Daftar User</h3>
+<ul>
+    <li *ngFor="let u of users">
+        {{ u.name }} - {{ u.email }}
+    </li>
+</ul>

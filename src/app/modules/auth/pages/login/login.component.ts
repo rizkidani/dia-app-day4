@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { AuthService } from '../../services/auth.service';
 import { Route, Router } from '@angular/router';
+import { FormGroup, FormControl, Validators } from '@angular/forms';
 
 @Component({
   selector: 'app-login',
@@ -37,19 +38,60 @@ export class LoginComponent {
       "__v": 0
     };
 
+  model: any = {
+    username: 'dani',
+    email: '',
+  }
+
+  form = new FormGroup({
+    username: new FormControl('', [Validators.required]),
+    email: new FormControl('', [Validators.required, Validators.email])
+  })
+
+  title: string = "User Form";
+  user: any[] = [];
+
+  onUserAdd(user: any) {
+    console.log("Data diterima dari child", user);
+    this.users.push(user);
+  }
+
+
+
+  handleChildEvent(msg: string) {
+    console.log(msg);
+  }
+
+
+
+
+  submitFormV2() {
+    console.log(this.form.value);
+  }
+
+  submitForm(data: any) {
+    console.log('Submit', data);
+  }
+
   ngOnInit() {
-    this.authService.getUsers().subscribe({
-      next: (res: any) => {
-        this.users = res;
-        console.log("User data successfully retrieved:", res);
-      },
-      error: (err: any) => {
-        console.log(err);
-      },
-      complete: () => {
-        console.log("User data fetched successfully");
-      }
-    });
+    this.form.get('username')?.valueChanges.subscribe(val => {
+      console.log('username change : ', val);
+    })
+
+
+
+    // this.authService.getUsers().subscribe({
+    //   next: (res: any) => {
+    //     this.users = res;
+    //     console.log("User data successfully retrieved:", res);
+    //   },
+    //   error: (err: any) => {
+    //     console.log(err);
+    //   },
+    //   complete: () => {
+    //     console.log("User data fetched successfully");
+    //   }
+    // });
   }
 
   save() {
